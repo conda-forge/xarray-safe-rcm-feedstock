@@ -1,4 +1,4 @@
-{% set python_min = "3.10" %}
+{% set python_min = "3.11" %}
 {% set name = "xarray-safe-rcm" %}
 {% set version = "2026.11.0" %}
 
@@ -25,13 +25,12 @@ requirements:
     - python >={{ python_min }}
     - cytoolz
     - numpy
-    - xarray
+    - xarray >=2025.08.0
     - xarray-datatree
     - fsspec
     - lxml
-    - xmlschema
+    - xmlschema >=4.0
     - rioxarray
-    - exceptiongroup
 
 test:
   imports:
