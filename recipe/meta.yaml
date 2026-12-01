@@ -1,14 +1,14 @@
-{% set python_min = "3.10" %}
+{% set python_min = "3.11" %}
 {% set name = "xarray-safe-rcm" %}
-{% set version = "2026.1.0" %}
+{% set version = "2026.11.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
-  sha256: a8ce9e7dec639cf3d4306b714e52d266648fe93eba721afc52b4b2efde5c4bdc
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
+  sha256: 2e20e5ac4ff9c67087af643e64acd05e3f6ed4260008ea852be5f3f97aedca25
 
 build:
   script: {{ PYTHON }} -m pip install . -vv
@@ -25,13 +25,12 @@ requirements:
     - python >={{ python_min }}
     - cytoolz
     - numpy
-    - xarray
+    - xarray >=2025.08.0
     - xarray-datatree
     - fsspec
     - lxml
-    - xmlschema
+    - xmlschema >=4.0
     - rioxarray
-    - exceptiongroup
 
 test:
   imports:
